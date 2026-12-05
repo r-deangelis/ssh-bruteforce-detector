@@ -7,6 +7,14 @@ def count_failed_by_ip(path):
                 i = parts.index("from")
                 ip = parts[i + 1]
                 counts[ip] = counts.get(ip, 0) + 1
-    return counts
+    return counts    
 
-print(count_failed_by_ip("sample_auth.log"))
+def find_suspicious(counts, threshold=5):
+    suspicious = []
+    for ip in counts:
+        if counts[ip] >= threshold:
+            suspicious.append(ip)
+    return suspicious
+
+counts = count_failed_by_ip("sample_auth.log")
+print(find_suspicious(counts))
