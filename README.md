@@ -2,12 +2,22 @@
 
 My tool reads an SSH log file line by line and checks the lines that contain "Failed password".
 It counts these lines for each source IP address and stores the result in a dictionary.
-Finally, it prints the IP addresses with 5 or more failed login attempts: if the count is 5 or more, it is probably a brute-force attack.
+Finally, it prints the IP addresses that reach the threshold (5 failed login attempts by default).
 
 ## Usage
 
-```bash
-python3 detector.py
+```
+python3 detector.py <log_file> [threshold]
 ```
 
-The default threshold is 5. You can change it in `find_suspicious(counts, threshold)`.
+- `log_file`: path to an SSH auth log (for example `/var/log/auth.log`)
+- `threshold`: optional; number of failed logins per IP that triggers an alert (default: 5)
+
+Example with the sample log in this repository:
+
+```
+$ python3 detector.py sample_auth.log
+['203.0.113.45']
+```
+
+The sample log uses documentation IP addresses (RFC 5737).
