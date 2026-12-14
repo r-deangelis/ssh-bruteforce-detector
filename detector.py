@@ -1,4 +1,10 @@
 import sys
+
+USAGE = "Usage: python3 detector.py LOGFILE [THRESHOLD]"
+
+if len(sys.argv) < 2:
+    print(USAGE, file=sys.stderr)
+    sys.exit(2)
 def count_failed_by_ip(path):
     counts = {}
     try:
