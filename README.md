@@ -21,3 +21,15 @@ $ python3 detector.py sample_auth.log
 ```
 
 The sample log uses documentation IP addresses (RFC 5737).
+
+## Errors
+
+| Exit code | Meaning |
+|-----------|---------|
+| 0 | Success |
+| 1 | Log file not found |
+| 2 | Missing argument (usage error) |
+
+- The tool exits with code 0 when there aren't any errors.
+- It exits with code 1 when the log file doesn't exist.
+- It exits with code 2 when the log file argument is missing.
